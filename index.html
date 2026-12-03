@@ -186,6 +186,26 @@ details.pillar[open] summary .arrow{transform:rotate(45deg);}
 .pillar-body ul{list-style:none; display:grid; gap:8px; font-size:.92rem;}
 .pillar-body li{padding-left:16px; position:relative; color:var(--text);}
 .pillar-body li::before{content:"•"; position:absolute; left:0; color:var(--olive);}
+
+/* DOMAINES : onglets sur ordinateur, accordéon sur mobile */
+.domains{display:none;}
+@media(min-width:761px){
+  .tabs-ready .pillars{display:none;}
+  .tabs-ready .domains{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,8fr); gap:20px; align-items:start;}
+}
+.dom-list{display:flex; flex-direction:column; gap:10px;}
+.dom-tab{font:inherit; text-align:left; color:var(--text); background:transparent; border:1px solid var(--line); border-radius:14px; padding:14px 18px; cursor:pointer; display:flex; flex-direction:column; gap:3px; transition:border-color .15s, background .15s;}
+.dom-tab:hover{background:#fff; border-color:var(--olive);}
+.dom-tab:focus-visible{outline:2px solid var(--olive); outline-offset:3px;}
+.dom-tab .dom-verb{font-weight:800; font-size:1.1rem;}
+.dom-tab .dom-desc{font-size:.88rem; color:var(--muted); line-height:1.4;}
+.dom-tab[aria-selected="true"]{background:#fff; border-color:var(--olive); box-shadow:inset 0 0 0 1px var(--olive);}
+.dom-panel{background:#fff; border:1px solid var(--line); border-radius:16px; padding:28px 30px 24px; min-height:320px;}
+.dom-panel h3{font-size:1.25rem; margin-bottom:8px;}
+.dom-panel .pillar-tag{margin:0 0 18px; color:var(--muted);}
+.dom-panel .pillar-body{margin-left:0;}
+.dom-panel .pillar-body ul{gap:11px; font-size:.97rem;}
+.dom-panel .pillar-body li{padding-left:18px;}
 .also{margin-top:36px;}
 .also-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-top:16px;}
 @media(max-width:900px){.also-grid{grid-template-columns:repeat(2,1fr);}}
@@ -327,7 +347,7 @@ footer p{margin:0;}
   <div class="wrap">
     <h2 style="margin-bottom:28px;"><span class="fr">L'accompagnement Chemly</span><span class="en">Chemly support</span></h2>
     <div class="pillars">
-      <details class="pillar" open>
+      <details class="pillar" data-verb-fr="Structurer" data-verb-en="Structure" data-desc-fr="Piloter le sujet avec clarté" data-desc-en="Steering the topic with clarity" open>
         <summary><span class="num">01</span><span class="fr">Stratégie &amp; gouvernance chimique</span><span class="en">Chemical strategy &amp; governance</span><span class="arrow">+</span></summary>
         <div class="pillar-tag fr">Construire une organisation de sécurité chimique cohérente avec votre activité.</div>
         <div class="pillar-tag en">Co-building a chemical safety organisation aligned with your business.</div>
@@ -341,7 +361,7 @@ footer p{margin:0;}
         </div>
       </details>
 
-      <details class="pillar">
+      <details class="pillar" data-verb-fr="Veiller" data-verb-en="Monitor" data-desc-fr="Savoir ce qui change, et ce que cela change pour vous" data-desc-en="Know what is changing, and what it means for you">
         <summary><span class="num">02</span><span class="fr">Veille &amp; évaluation d'impact, rédaction des standards</span><span class="en">Monitoring &amp; impact assessment, standard-setting</span><span class="arrow">+</span></summary>
         <div class="pillar-tag fr">REACH, CPSIA, GB, POP, CSRD… les réglementations chimiques et environnementales évoluent vite, partout dans le monde.</div>
         <div class="pillar-tag en">REACH, CPSIA, GB, POP, CSRD: chemical and environmental regulations move fast, everywhere in the world.</div>
@@ -349,14 +369,14 @@ footer p{margin:0;}
           <ul>
             <li class="fr">Veille réglementaire par marché et catégorie de produits : textile, chaussant, équipement, électronique, jouets, contact alimentaire…</li><li class="en">Regulatory monitoring by market and product category: textile, footwear, hard products, electronics, toys, food contact…</li>
             <li class="fr">Veille sur les réglementations à impact environnemental : CSRD, écoconception, économie circulaire, recyclage…</li><li class="en">Monitoring of environmental regulations: CSRD, ecodesign, circular economy, recycling…</li>
-            <li class="fr">Veille scientifique des substances émergentes, même non encore réglementées, pour aller plus loin vers des produits sûrs dès la conception (« safe by design »)</li><li class="en">Scientific monitoring of emerging substances, even ahead of regulation, to go further towards products that are safe by design</li>
+            <li class="fr">Veille scientifique des substances émergentes, pour aller plus loin vers des produits sûrs dès la conception (« safe by design »)</li><li class="en">Scientific monitoring of emerging substances, to go further towards products that are safe by design</li>
             <li class="fr">Évaluation de l'impact de chaque évolution sur vos produits et votre organisation, pour ne retenir que ce qui compte vraiment pour vous</li><li class="en">Assessing the impact of each change on your products and organisation, so you keep only what really matters to you</li>
             <li class="fr">Exigences applicables à vos produits et à votre chaîne de valeur : rédaction, mise à jour et déploiement de vos listes de substances interdites (PRSL / MRSL)</li><li class="en">Requirements for your products and value chain: writing, updating and rolling out your restricted substances lists (PRSL / MRSL)</li>
           </ul>
         </div>
       </details>
 
-      <details class="pillar">
+      <details class="pillar" data-verb-fr="Contrôler" data-verb-en="Verify" data-desc-fr="Maîtriser votre politique de test" data-desc-en="Taking control of your testing policy">
         <summary><span class="num">03</span><span class="fr">Contrôle des produits, tests &amp; laboratoires</span><span class="en">Product control, testing &amp; laboratories</span><span class="arrow">+</span></summary>
         <div class="pillar-tag fr">Vous avez des exigences. Comment vous assurer qu'elles sont respectées, au meilleur coût ?</div>
         <div class="pillar-tag en">You have standards. How do you verify them efficiently?</div>
@@ -370,7 +390,7 @@ footer p{margin:0;}
         </div>
       </details>
 
-      <details class="pillar">
+      <details class="pillar" data-verb-fr="Décider" data-verb-en="Decide" data-desc-fr="Réagir juste face à un problème" data-desc-en="Responding rightly when something goes wrong">
         <summary><span class="num">04</span><span class="fr">Risques, non-conformités &amp; situations sensibles</span><span class="en">Risk, non-conformities &amp; sensitive situations</span><span class="arrow">+</span></summary>
         <div class="pillar-tag fr">Une même substance ne conduit pas toujours à la même décision.</div>
         <div class="pillar-tag en">The same substance rarely calls for the same response twice.</div>
@@ -384,7 +404,7 @@ footer p{margin:0;}
         </div>
       </details>
 
-      <details class="pillar">
+      <details class="pillar" data-verb-fr="Anticiper" data-verb-en="Anticipate" data-desc-fr="Garder un temps d'avance" data-desc-en="Staying one step ahead">
         <summary><span class="num">05</span><span class="fr">Anticipation des transformations</span><span class="en">Anticipating transformations</span><span class="arrow">+</span></summary>
         <div class="pillar-tag fr">Le monde change : nouvelles substances, nouvelles exigences, nouveaux labels. Comment se préparer à être en conformité, sans subir l'urgence ?</div>
         <div class="pillar-tag en">The world is changing: new substances, new requirements, new labels. How do you prepare to stay compliant, without working under pressure?</div>
@@ -495,6 +515,42 @@ function setLang(l){
   document.documentElement.setAttribute('lang', l);
   document.querySelectorAll('img[data-alt-fr]').forEach(function(i){ i.alt = l==='en' ? i.getAttribute('data-alt-en') : i.getAttribute('data-alt-fr'); });
 }
+
+(function(){
+  var wrap=document.querySelector('#prestations .pillars');
+  if(!wrap) return;
+  var items=wrap.querySelectorAll('details.pillar');
+  var box=document.createElement('div'); box.className='domains';
+  var list=document.createElement('div'); list.className='dom-list'; list.setAttribute('role','tablist');
+  var panel=document.createElement('div'); panel.className='dom-panel'; panel.setAttribute('role','tabpanel');
+  function bi(a,b){return '<span class="fr">'+a+'</span><span class="en">'+b+'</span>';}
+  var tabs=[];
+  function show(i){
+    var d=items[i];
+    tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i?'true':'false'); t.tabIndex=k===i?0:-1;});
+    var title=d.querySelectorAll('summary > .fr, summary > .en');
+    var html='<h3>'+Array.prototype.map.call(title,function(n){return n.outerHTML;}).join('')+'</h3>';
+    d.querySelectorAll('.pillar-tag').forEach(function(n){html+=n.outerHTML;});
+    var b=d.querySelector('.pillar-body'); if(b) html+=b.outerHTML;
+    panel.innerHTML=html;
+    panel.setAttribute('aria-labelledby',tabs[i].id);
+  }
+  items.forEach(function(d,i){
+    var t=document.createElement('button'); t.type='button'; t.className='dom-tab'; t.id='dom-tab-'+i; t.setAttribute('role','tab');
+    t.innerHTML='<span class="dom-verb">'+bi(d.dataset.verbFr,d.dataset.verbEn)+'</span><span class="dom-desc">'+bi(d.dataset.descFr,d.dataset.descEn)+'</span>';
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){
+      var k=e.key==='ArrowDown'||e.key==='ArrowRight'?1:(e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0);
+      if(!k) return; e.preventDefault();
+      var n=(i+k+items.length)%items.length; show(n); tabs[n].focus();
+    });
+    tabs.push(t); list.appendChild(t);
+  });
+  box.appendChild(list); box.appendChild(panel);
+  wrap.parentNode.insertBefore(box,wrap.nextSibling);
+  show(0);
+  wrap.parentNode.classList.add('tabs-ready');
+})();
 </script>
 </body>
 </html>
